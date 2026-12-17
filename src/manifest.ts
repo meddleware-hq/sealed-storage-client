@@ -9,6 +9,12 @@
 import type { PolicyRegistry } from './registry.js'
 import type { SealedManifest } from './types.js'
 
+/**
+ * The `schema` member of an exported manifest (FU-0186): the number is the format's version. A manifest written without it (every one before this member existed) is still read; one that names another
+ * schema is refused rather than half understood.
+ */
+export const SEALED_MANIFEST_SCHEMA = 'meddleware.sealed-manifest/1'
+
 /** Thrown when a value cannot be parsed as a `SealedManifest`. */
 export class SealedManifestError extends Error {
   /** @param message - what is wrong; the class adds the "invalid sealed manifest" prefix and sets `name` so callers can test for it. */
@@ -65,6 +71,11 @@ export function parseSealedManifest(raw: unknown, registry?: PolicyRegistry): Se
   }
   const o = value as Record<string, unknown>
 
+  // A manifest of another format version is not read as this one (the parser would otherwise drop the members it does not know).
+  if (o.schema !== undefined && o.schema !== SEALED_MANIFEST_SCHEMA) {
+    throw new SealedManifestError(`unsupported schema, expected ${SEALED_MANIFEST_SCHEMA}`)
+  }
+
   // The four required fields; only these are copied, so an extra key in the input is dropped, never passed along.
   const manifest: SealedManifest = {
     policyType: requireNonEmptyString(o, 'policyType'),
@@ -104,4 +115,22 @@ export function parseSealedManifest(raw: unknown, registry?: PolicyRegistry): Se
   }
 
   return manifest
+}
+
+/**
+ * The portable JSON text of a manifest (FU-0186): the `schema` member first, then the fields in a fixed order, two-space indent and one trailing newline.
+ *
+ * It is written from the PARSED manifest, so only the known fields leave (an extra member of the object, a secret that was attached by mistake, is dropped, never written), and a manifest that
+ * would not read back is refused here. It holds a Seal identity, a storage pointer and public policy parameters: no key, no plaintext. With a `registry` the policy type and its parameters are
+ * checked as well.
+ *
+ * @throws {SealedManifestError} when `manifest` is not a valid manifest.
+ */
+export function sealedManifestToJson(manifest: SealedManifest, registry?: PolicyRegistry): string {
+  const m = parseSealedManifest(manifest, registry)
+  // Insertion order is the file's order, so two exports of one manifest are byte-identical.
+  const out: Record<string, unknown> = { schema: SEALED_MANIFEST_SCHEMA, policyType: m.policyType, id: m.id, blobId: m.blobId, network: m.network }
+  if (m.params !== undefined) out.params = m.params
+  if (m.label !== undefined) out.label = m.label
+  return `${JSON.stringify(out, null, 2)}\n`
 }

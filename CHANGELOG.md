@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [0.0.31] - 2026-12-17
+
+### Added
+- The portable manifest (FU-0186): `sealedManifestToJson` writes a sealed-blob pointer as a versioned JSON document (`meddleware.sealed-manifest/1`, `SEALED_MANIFEST_SCHEMA`), from the parsed manifest, so only the known fields leave and no key material can ride along; two exports of one manifest are byte-identical and a manifest that would not read back is refused at export. `parseSealedManifest` still reads a manifest with no `schema` member and now refuses one that names another schema. The format is published as `schemas/sealed-manifest.schema.json`.
+
 ## [0.0.30] - 2026-12-10
 
 - The recorded testnet deployment follows the republished packages (`@meddleware/sealed-storage-sui` 0.0.15, package `0x6fb041ed…4c67`, linking `access_gate` `0xde8318d6…2b93`; `@meddleware/access-gate-client` 0.0.17; FU-0244).

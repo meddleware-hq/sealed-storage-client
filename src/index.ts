@@ -21,7 +21,7 @@ export type {
 // The byte helpers (hex, object ids, u64, random bytes): exported whole because an app builds identities with them.
 export * from './bytes.js'
 // The manifest parser (the one gate for an untrusted manifest) and the registry that maps a policy type to its provider.
-export { parseSealedManifest, SealedManifestError } from './manifest.js'
+export { parseSealedManifest, sealedManifestToJson, SEALED_MANIFEST_SCHEMA, SealedManifestError } from './manifest.js'
 export { PolicyRegistry } from './registry.js'
 export { createDefaultRegistry } from './default-registry.js'
 // The controller (encrypt, decrypt, explain a refusal) and its configuration types.

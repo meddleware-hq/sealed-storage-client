@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meddleware.dev/schemas/sealed-manifest-1.schema.json",
+  "title": "Sealed manifest, version 1",
+  "description": "A portable pointer to one sealed blob, written by @meddleware/sealed-storage-client: what is needed to find and decrypt it again, and nothing secret (no key, no plaintext). The `schema` member is optional when reading (older files lack it) and always written.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["policyType", "id", "blobId", "network"],
+  "properties": {
+    "schema": { "const": "meddleware.sealed-manifest/1" },
+    "policyType": { "type": "string", "minLength": 1, "description": "The policy type used to seal the content (for example nft-gate)." },
+    "id": { "type": "string", "pattern": "^([0-9a-fA-F]{2})+$", "description": "The Seal identity, even-length hex without 0x. Needed to decrypt; not a key." },
+    "blobId": { "type": "string", "minLength": 1, "description": "The storage pointer to the ciphertext (a Walrus blob id)." },
+    "network": { "type": "string", "minLength": 1, "description": "The network the policy package and the key servers live on." },
+    "params": { "type": "object", "description": "Non-secret policy parameters needed to rebuild the approval transaction (for example the gate id)." },
+    "label": { "type": "string", "description": "An optional human label." }
+  }
+}
