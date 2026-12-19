@@ -1,7 +1,7 @@
 # @meddleware/sealed-storage-client
 
 Modular [Seal](https://seal-docs.wal.app/) encryption for Sui — the client half of Meddleware
-**Sealed Storage**. Pairs with the [`sealed_storage`](https://github.com/meddleware-org/sealed-storage-sui)
+**Sealed Storage**. Pairs with the [`sealed_storage`](https://github.com/meddleware-hq/sealed-storage-sui)
 Move package (each policy provider here mirrors one Move module).
 
 ## Install
@@ -11,7 +11,7 @@ npm install @meddleware/sealed-storage-client @mysten/seal @mysten/sui
 ```
 
 `@mysten/seal` and `@mysten/sui` are peer dependencies (the app provides a single instance).
-[`@meddleware/access-gate-client`](https://github.com/meddleware-org/access-gate-client) is a
+[`@meddleware/access-gate-client`](https://github.com/meddleware-hq/access-gate-client) is a
 dependency: the nft-gate provider reads gates through it.
 
 ## Concepts

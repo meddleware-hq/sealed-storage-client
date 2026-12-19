@@ -6,7 +6,7 @@ The **client half of Sealed Storage**: modular [Seal](https://seal-docs.wal.app/
 encryption for Sui. A pluggable **policy registry** (nft-gate, time-lock, …) plus a `SealController`
 that orchestrates threshold encrypt/decrypt over a key-server committee and manages the per-address
 `SessionKey`. The on-chain half is the `sealed_storage` Move package
-([sealed-storage-sui](https://github.com/meddleware-org/sealed-storage-sui)); each provider here mirrors
+([sealed-storage-sui](https://github.com/meddleware-hq/sealed-storage-sui)); each provider here mirrors
 one Move module 1:1.
 
 ## Architectural invariants
