@@ -8,10 +8,11 @@ This page lists what the project speaks today, what is planned, what was conside
 
 - Seal key-server threshold encryption (independent key servers on mainnet)
 - A documented policy plug-in interface
+- A portable manifest for sealed files: versioned JSON with a published JSON Schema (2020-12), no key material, round-trip tested
 
 ## Planned
 
-- A portable manifest format for sealed files (JSON) that other tools can read and write
+- none
 
 ## Considered, not applicable
 
