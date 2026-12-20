@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Added
+
+- Published to JSR as well as npm: `jsr.json`, a `check:versions` script and a JSR dry run in CI, and a `publish-jsr` job in the release workflow (it fails until the maintainer has created the JSR package).
+
 ## [0.0.32] - 2026-12-19
 
 ### Changed

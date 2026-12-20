@@ -42,6 +42,7 @@
   "scripts": {
     "gen:deployments": "node scripts/gen-deployments.mjs",
     "check:deployments": "node scripts/gen-deployments.mjs --check",
+    "check:versions": "node scripts/check-versions.mjs",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -59,6 +60,7 @@
     "@mysten/sui": "^3.1.1"
   },
   "devDependencies": {
+    "jsr": "0.16.1",
     "@meddleware/sealed-storage-sui": "0.0.16",
     "@mysten/seal": "^2.0.4",
     "@mysten/sui": "^3.1.1",
