@@ -4,6 +4,18 @@
 // Role: the one place this client learns which package and shared objects a network uses. A deployment that is not recorded here is an error, never a
 // guess (see `sealPoliciesDeployment`). Exported through the `@meddleware/sealed-storage-client/deployments` subpath, which also re-exports the Seal committees.
 
+/** One publication of the package: which generation, where it lives and whether it is the one in use. */
+export interface DeploymentGeneration {
+  /** The generation number (1 for the first publication). */
+  generation: number
+  /** Package id the types and events are defined at. */
+  originalId: string
+  /** The call target of that generation. */
+  publishedAt: string
+  /** `current` for the generation the client calls; `previous` for one kept only so existing objects can still be read. */
+  status: 'current' | 'previous'
+}
+
 /** One network's `sealed_storage` deployment. */
 export interface SealPoliciesDeployment {
   /**
@@ -13,6 +25,14 @@ export interface SealPoliciesDeployment {
   originalId: string
   /** Latest package version: the call target for `seal_approve*` and `sealed_content::publish`. */
   publishedAt: string
+  /** Which publication of the package this is (1 for the first; a new generation is a republish under a new package id). */
+  generation: number
+  /** The package's own version on chain (1 at the first publish, one more for each upgrade of the same package id). */
+  version: number
+  /** The Sui CLI version that built the published package. */
+  toolchain: string
+  /** Every recorded generation, newest data last; a version selector reads this. Today it holds the current generation only. */
+  generations: readonly DeploymentGeneration[]
   /** The shared `PolicyConfig` (version gate) every `seal_approve*` and `publish` reads. */
   policyConfigId: string
 }
@@ -22,6 +42,10 @@ export const SEAL_POLICIES_DEPLOYMENTS = {
   testnet: {
     originalId: '0x6fb041eda0ee9dab2bfa167c36c1b1a5917063648951db6ab6c82445b3054c67',
     publishedAt: '0x6fb041eda0ee9dab2bfa167c36c1b1a5917063648951db6ab6c82445b3054c67',
+    generation: 1,
+    version: 1,
+    toolchain: '1.85.2',
+    generations: [{ generation: 1, originalId: '0x6fb041eda0ee9dab2bfa167c36c1b1a5917063648951db6ab6c82445b3054c67', publishedAt: '0x6fb041eda0ee9dab2bfa167c36c1b1a5917063648951db6ab6c82445b3054c67', status: 'current' }],
     policyConfigId: '0xf93e9b7e9e41fccec820678072d9585fe2b4c8ad21def468ea91f3f2983ef4ac',
   },
 } as const satisfies Record<string, SealPoliciesDeployment>
