@@ -52,14 +52,14 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@meddleware/access-gate-client": "^0.0.17"
+    "@meddleware/access-gate-client": "^0.0.19"
   },
   "peerDependencies": {
     "@mysten/seal": "^2.0.4",
     "@mysten/sui": "^3.1.1"
   },
   "devDependencies": {
-    "@meddleware/sealed-storage-sui": "0.0.15",
+    "@meddleware/sealed-storage-sui": "0.0.16",
     "@mysten/seal": "^2.0.4",
     "@mysten/sui": "^3.1.1",
     "@types/node": "~26.6.11",
