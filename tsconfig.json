@@ -20,6 +20,9 @@
     "skipLibCheck": true,
     // The same file name with a different case is a different file on some systems; refuse the mix.
     "forceConsistentCasingInFileNames": true,
+    // Only syntax that type stripping can erase: the source is published as TypeScript, and Node's type stripping (a consumer without a
+    // bundler) refuses parameter properties, enums and namespaces.
+    "erasableSyntaxOnly": true,
     // Type-check only; the build config turns emission on for declarations.
     "noEmit": true
   },

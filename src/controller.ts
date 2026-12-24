@@ -103,11 +103,16 @@ export class SealController {
   private readonly sessions = new Map<string, { key: SessionKey; expiresAt: number }>()
   /** Session keys being minted right now, so concurrent decrypts share one wallet prompt. */
   private readonly minting = new Map<string, Promise<SessionKey>>()
+  /** The chain objects, the committee and the safety switches this controller was built with. */
+  private readonly cfg: SealControllerConfig
+  /** The policy providers, by type. */
+  private readonly registry: PolicyRegistry
 
-  constructor(
-    private readonly cfg: SealControllerConfig,
-    private readonly registry: PolicyRegistry,
-  ) {
+  // Plain fields, not constructor parameter properties: the package ships TypeScript source, and a consumer that only erases types
+  // (Node's type stripping, the live paywall harness) cannot run a parameter property (`erasableSyntaxOnly` in tsconfig.json).
+  constructor(cfg: SealControllerConfig, registry: PolicyRegistry) {
+    this.cfg = cfg
+    this.registry = registry
     // A session shorter than two minutes would be treated as expired by the one-minute early-expiry margin the moment it is minted.
     const ttl = cfg.sessionTtlMin ?? 10
     if (ttl < 2) {

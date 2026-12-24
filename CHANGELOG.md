@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Fixed
+
+- `SealController` declares its configuration and registry as plain fields instead of constructor parameter properties, and `tsconfig.json` sets `erasableSyntaxOnly`: the source now runs under Node's type stripping, which refuses parameter properties (found by the workspace's live paywall harness, `--sealed`; FU-0372).
+
 ### Changed
 
 - CI: the green-CI read is pinned to the web-foundation commit that refuses a tag on a commit that is not on main, even when the CI fallback would pass (workspace FU-0361).
