@@ -3,6 +3,12 @@
 All notable changes to `@meddleware/sealed-storage-client` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- CI: a release reads the green CI result instead of running CI again.
+
 ## [0.0.33] - 2026-12-20
 
 ### Added

@@ -85,7 +85,7 @@ npm audit --audit-level=high                               # the dependency chec
 npm run test:integration                                   # live read-only suite against public testnet; CI runs it weekly (live.yml)
 ```
 
-Release: bump `version`, push, tag `v<version>`; `npm-publish.yml` re-runs the checks on the tagged commit and publishes with npm trusted publishing.
+Release: bump `version`, push, tag `v<version>`; `npm-publish.yml` reads the green CI run of the tagged commit (and runs the CI only when there is none), then publishes with npm trusted publishing.
 
 ## ABI drift
 
